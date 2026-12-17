@@ -1,7 +1,7 @@
 # WAHA for Laravel Rust
 
-[![Tests](https://github.com/chengkangzai/laravel-waha-rs/actions/workflows/tests.yml/badge.svg)](https://github.com/chengkangzai/laravel-waha-rs/actions/workflows/tests.yml)
-[![Crates.io](https://img.shields.io/crates/v/laravel-waha.svg)](https://crates.io/crates/laravel-waha)
+[![Tests](https://github.com/chengkangzai/laravel-rust-waha-sdk/actions/workflows/tests.yml/badge.svg)](https://github.com/chengkangzai/laravel-rust-waha-sdk/actions/workflows/tests.yml)
+[![Crates.io](https://img.shields.io/crates/v/laravel-rust-waha-sdk.svg)](https://crates.io/crates/laravel-rust-waha-sdk)
 
 A [Laravel Rust](https://laravel.com/rust) package for [WAHA](https://waha.devlike.pro), the self-hosted WhatsApp HTTP API.
 
@@ -18,7 +18,7 @@ Also available for [Laravel PHP](https://github.com/chengkangzai/laravel-waha-sa
 ## Installation
 
 ```shell
-cargo add laravel-waha
+cargo add laravel-rust-waha-sdk
 ```
 
 Register the provider in `src/app.rs`:
@@ -26,7 +26,7 @@ Register the provider in `src/app.rs`:
 ```rust
 Application::configure()
     .with_providers(|providers| {
-        providers.add(laravel_waha::WahaServiceProvider);
+        providers.add(laravel_rust_waha_sdk::WahaServiceProvider);
     })
 ```
 
@@ -46,7 +46,7 @@ If `WAHA_BASE_URL` isn't an http(s) URL, the application won't boot.
 Add named connections in `src/app.rs`. Empty `api_key` and `session` fields fall back to the default connection's values:
 
 ```rust
-use laravel_waha::{Connection, WahaConnections};
+use laravel_rust_waha_sdk::{Connection, WahaConnections};
 
 Application::configure()
     .with_config(|config, _| {
@@ -63,7 +63,7 @@ Inject `Waha` into a handler, or call `laravel::resolve::<Waha>()` from a job or
 
 ```rust
 use laravel::container::Inject;
-use laravel_waha::{MessageTextRequest, Waha, chat_id};
+use laravel_rust_waha_sdk::{MessageTextRequest, Waha, chat_id};
 
 pub async fn notify(waha: Inject<Waha>) -> laravel::Result<String> {
     let message = waha
@@ -86,11 +86,11 @@ let sales = waha.with_session("sales");
 let marketing = waha.connection("marketing")?;
 ```
 
-Errors are `laravel_waha::Error`. A non-2xx response is `Error::Http(client::Error::Status(response))`:
+Errors are `laravel_rust_waha_sdk::Error`. A non-2xx response is `Error::Http(client::Error::Status(response))`:
 
 ```rust
 use laravel::http::client;
-use laravel_waha::Error;
+use laravel_rust_waha_sdk::Error;
 
 match waha.sessions().start().await {
     Err(Error::Http(client::Error::Status(response))) if response.status() == 404 => {
@@ -112,7 +112,7 @@ Have your notifiable implement `Receives<WahaChannel>`. Returning `None` skips W
 
 ```rust
 use laravel::notification::Receives;
-use laravel_waha::{WahaChannel, chat_id};
+use laravel_rust_waha_sdk::{WahaChannel, chat_id};
 
 impl Receives<WahaChannel> for User {
     fn route(&self) -> Option<String> {
@@ -125,7 +125,7 @@ Then add a `#[via(WahaChannel)]` method to the notification:
 
 ```rust
 use laravel::notification;
-use laravel_waha::{WahaChannel, WahaMessage};
+use laravel_rust_waha_sdk::{WahaChannel, WahaMessage};
 
 #[notification]
 impl OrderShipped {

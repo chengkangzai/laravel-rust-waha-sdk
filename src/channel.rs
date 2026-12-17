@@ -12,7 +12,7 @@ use crate::{MessageFileRequest, MessageImageRequest, MessageTextRequest, RemoteF
 /// ```rust,ignore
 /// impl Receives<WahaChannel> for User {
 ///     fn route(&self) -> Option<String> {
-///         self.phone.as_deref().map(laravel_waha::chat_id)
+///         self.phone.as_deref().map(laravel_rust_waha_sdk::chat_id)
 ///     }
 /// }
 /// ```

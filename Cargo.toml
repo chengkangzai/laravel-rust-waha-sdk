@@ -1,12 +1,12 @@
 [package]
-name = "laravel-waha"
+name = "laravel-rust-waha-sdk"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.99"
 description = "WAHA (WhatsApp HTTP API) for Laravel Rust: a typed client for every WAHA endpoint and a WhatsApp notification channel."
 license = "MIT"
-repository = "https://github.com/chengkangzai/laravel-waha-rs"
-homepage = "https://github.com/chengkangzai/laravel-waha-rs"
+repository = "https://github.com/chengkangzai/laravel-rust-waha-sdk"
+homepage = "https://github.com/chengkangzai/laravel-rust-waha-sdk"
 readme = "README.md"
 keywords = ["laravel", "waha", "whatsapp", "notifications", "laravel-rust"]
 categories = ["api-bindings", "web-programming"]

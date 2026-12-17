@@ -7,7 +7,7 @@
 //! ```
 
 use laravel::testing::prelude::*;
-use laravel_waha::{ChatsGetChatMessagesParams, ChatsGetChatsOverviewParams, Waha, WahaServiceProvider};
+use laravel_rust_waha_sdk::{ChatsGetChatMessagesParams, ChatsGetChatsOverviewParams, Waha, WahaServiceProvider};
 
 fn create() -> Application {
     let var = |name: &str| std::env::var(name).unwrap_or_default();

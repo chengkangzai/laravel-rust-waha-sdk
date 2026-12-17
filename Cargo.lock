@@ -1918,6 +1918,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "laravel-rust-waha-sdk"
+version = "0.1.0"
+dependencies = [
+ "laravel-rust",
+ "serde",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
 name = "laravel-rust-workflow"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1956,16 +1966,6 @@ dependencies = [
  "serde_json",
  "thiserror",
  "tracing",
-]
-
-[[package]]
-name = "laravel-waha"
-version = "0.1.0"
-dependencies = [
- "laravel-rust",
- "serde",
- "serde_json",
- "thiserror",
 ]
 
 [[package]]

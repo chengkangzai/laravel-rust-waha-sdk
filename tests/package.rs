@@ -3,7 +3,7 @@ use laravel::http::client;
 use laravel::notification;
 use laravel::notification::Receives;
 use laravel::testing::prelude::*;
-use laravel_waha::{
+use laravel_rust_waha_sdk::{
     ChatsGetChatsParams, Connection, Error, MessageTextRequest, Waha, WahaChannel, WahaConnections, WahaMessage,
     WahaServiceProvider, chat_id,
 };

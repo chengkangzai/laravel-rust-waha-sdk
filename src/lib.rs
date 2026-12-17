@@ -10,7 +10,7 @@
 //! ```rust,ignore
 //! Application::configure()
 //!     .with_providers(|providers| {
-//!         providers.add(laravel_waha::WahaServiceProvider);
+//!         providers.add(laravel_rust_waha_sdk::WahaServiceProvider);
 //!     })
 //! ```
 //!
@@ -18,7 +18,7 @@
 //!
 //! ```rust,ignore
 //! use laravel::container::Inject;
-//! use laravel_waha::{MessageTextRequest, Waha};
+//! use laravel_rust_waha_sdk::{MessageTextRequest, Waha};
 //!
 //! pub async fn ping(waha: Inject<Waha>) -> laravel::Result<&'static str> {
 //!     waha.chatting()
